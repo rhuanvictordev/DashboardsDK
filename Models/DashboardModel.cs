@@ -8,12 +8,7 @@ namespace DashboardsDK.Models
 {
     public class DashboardModel
     {
-        public List<SelectListItem> Lista { get; set; } = new List<SelectListItem>() 
-        {
-            new SelectListItem(){ Text = "Item1", Value = "Value1" },
-            new SelectListItem(){ Text = "Item2", Value = "Value2" },
-            new SelectListItem(){ Text = "Item3", Value = "Value3" }
-        };
+        public List<SelectListItem> ListaSelect = new List<SelectListItem>();
         public string SetorNome { get; set; }
         public int OpsAbertas { get; set; }
         public int QtdRefugo { get; set; }

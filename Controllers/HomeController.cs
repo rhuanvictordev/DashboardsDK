@@ -1,4 +1,6 @@
 ﻿using DashboardsDK.Models;
+using DashboardsDK.Service;
+using Roca.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,8 +9,15 @@ using System.Web.Mvc;
 
 namespace DashboardsDK.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController : BaseController
     {
+        private OrdemProducaoService _service;
+
+        public HomeController()
+        {
+            _service = new OrdemProducaoService();
+        }
+
         public ActionResult Index()
         {
             return View();
@@ -29,6 +38,13 @@ namespace DashboardsDK.Controllers
         public ActionResult Dashboard()
         {
             DashboardModel model = new DashboardModel();
+            var lista = _service.Listar();
+            foreach (var item in lista)
+            {
+                SelectListItem i = new SelectListItem() { Text = item.Produto, Value = "sim" };
+                model.ListaSelect.Add(i);
+            }
+
             model.SetorNome = "Teste";
             return View(model);
         }
