@@ -8,14 +8,12 @@ namespace DashboardsDK.Models
 {
     public class DashboardModel
     {
-        public List<SelectListItem> ListaSelect = new List<SelectListItem>();
-        public string SetorNome { get; set; }
-        public int OpsAbertas { get; set; }
+        public string Secao { get; set; }
+        public DateTime DataInicial { get; set; }
+        public DateTime DataFinal { get; set; }
+        
+        public int OrdensAberto { get; set; }
+        public int OrdensConcluidas { get; set; }
         public int QtdRefugo { get; set; }
-        public double OEE { get; set; }
-        public string Obs { get; set; }
-        public DateTime DtInicio { get; set; }
-        public DateTime DtFim { get; set; }
-
     }
 }

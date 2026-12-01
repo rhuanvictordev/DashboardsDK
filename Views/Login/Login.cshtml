@@ -1,0 +1,30 @@
+﻿
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<div class="container d-flex text-left justify-content-center">
+    <div class="text-center">
+        <h2>Acesso</h2>
+        <form class="text-left">
+            <div class="form-group align-items-center">
+                <label for="exampleInputEmail1">Usuario</label>
+                <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Usuario">
+                <small id="emailHelp" class="form-text text-muted">Por favor, utilize as credenciais do sistema de Metais</small>
+            </div>
+            <div class="form-group">
+                <label for="exampleInputPassword1">Senha</label>
+                <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Senha">
+            </div>
+            <div class="form-check my-2">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                <label class="form-check-label" for="exampleCheck1">Manter conectado</label>
+            </div>
+            <div class="d-flex flex-row justify-content-center my-4">
+                @Html.ActionLink("Entrar", "Index", "Home", null, new { @class = "btn btn-primary" })
+            </div>
+        </form>
+    </div>
+</div>
+

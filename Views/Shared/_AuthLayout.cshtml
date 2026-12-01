@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Dashboards DK</title>
+    @Styles.Render("~/bundle_css")
+</head>
+<body>
+    <div class="body-content">
+        @RenderBody()
+    </div>
+
+    @*@Scripts.Render("~/jquery")
+    @Scripts.Render("~/bootstrap")
+    @Scripts.Render("~/toastr")
+    @Scripts.Render("~/chart_js")
+    @Scripts.Render("~/vue_js")
+    @RenderSection("scripts", required: false)*@
+    <script>
+
+        toastr.options = {
+            closeButton: false,
+            progressBar: false,
+            positionClass: "toast-top-right",
+            timeOut: 1000
+        };
+
+    </script>
+</body>
+</html>

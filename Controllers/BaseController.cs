@@ -7,6 +7,7 @@ using System.Web.Mvc;
 
 namespace DashboardsDK.Controllers
 {
+    [Authorize]
     public class BaseController : Controller
     {
         

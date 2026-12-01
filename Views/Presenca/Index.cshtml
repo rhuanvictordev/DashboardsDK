@@ -1,0 +1,108 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="content" class="container-fluid">
+    <div class="row">
+        <div class="col col-12">
+            <h4>Ata de presença</h4>
+        </div>
+        <div class="col col-12">
+            <div class="my-0">
+                <div class="form-group d-flex flex-row" style="gap:10px; align-items:center; text-align:center">
+                    <h6>Data:</h6>
+                    <select class="border dropdown-toggle">
+                        <option value="janeiro" class="dropdown-item">Janeiro</option>
+                        <option value="fevereiro">Fevereiro</option>
+                        <option value="marco">Março</option>
+                        <option value="abril">Abril</option>
+                    </select>
+                    <button class="btn btn-secondary btn-sm">Atualizar</button>
+                </div>
+            </div>
+            <div class="mt-4" style="overflow:scroll">
+                <table class="table table-bordered table-sm text-center table-hover">
+                    <thead>
+                        <tr>
+                            <td><strong>Participante</strong></td>
+                            <td v-for="(dia, index) in calendar">
+                                {{ index + 1 }}
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="pessoa in participantes">
+                            <td class="text-left">{{ pessoa.nome }}</td>
+                            <td v-for="(calendario, index) in calendar">
+                                <button v-on:click="mudarPresenca(index, pessoa.id)" :class="calendario[pessoa.id] ? 'btn btn-sm rounded-circle btn-success' : 'btn btn-sm rounded-circle btn-danger'">
+                                    {{ calendario[pessoa.id] ? 'P' : 'F' }}
+                                </button>
+
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section scripts {
+    <script>
+
+        var configApp = new Vue({
+            el: "#content",
+            data: {
+                participantes: [
+                    { id: 1, nome: "Rhuan Victor" },
+                    { id: 2, nome: "Emanoel Menenzes" },
+                    { id: 3, nome: "Vanessa Matos" },
+                    { id: 4, nome: "Edivania Maria" }
+                ],
+                calendar: [
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: true },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: false, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: true },
+                    { 1: true, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: false, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false },
+                    { 1: false, 2: true, 3: true, 4: false }
+                ]
+            }, methods: {
+                mudarPresenca: function (dia, participanteId) {
+                    this.calendar[dia][participanteId] = !this.calendar[dia][participanteId];
+                    toastr.success("Presença salva", "Informação", 1000, 1000)
+                }
+            }
+        });
+    </script>
+}
+
+

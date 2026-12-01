@@ -1,7 +1,6 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
-    <template lang="pt-br"></template>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@ViewBag.Title - Dashboards DK</title>
@@ -26,7 +25,7 @@
                 </li>
 
                 <li class="nav-item">
-                    @Html.ActionLink("Presença", "Index", "Home", null, new { @class = "nav-link" })
+                    @Html.ActionLink("Presença", "Index", "Presenca", null, new { @class = "nav-link" })
                 </li>
 
                 <li class="nav-item">
@@ -36,11 +35,15 @@
                 <li class="nav-item">
                     @Html.ActionLink("Charts", "Graficos", "Dashboard", null, new { @class = "nav-link" })
                 </li>
+
+                <li class="nav-item">
+                    <a href="@Url.Action("Login","Login")" class="nav-link">Sair</a>
+                </li>
             </ul>
         </div>
 
     </nav>
-    <div class="body-content">
+    <div class="body-content my-4">
         @RenderBody()
     </div>
 
@@ -53,10 +56,10 @@
     <script>
 
         toastr.options = {
-            closeButton: true,
-            progressBar: true,
+            closeButton: false,
+            progressBar: false,
             positionClass: "toast-top-right",
-            timeOut: 3000
+            timeOut: 1000
         };
 
     </script>
