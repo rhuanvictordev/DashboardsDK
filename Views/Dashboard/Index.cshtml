@@ -1,58 +1,60 @@
-﻿
+﻿@model DashboardsDK.Models.DashboardModel
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Dashboard";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div id="content">
-
-    <div class="container-fluid mt-3 font-weight-bold p-4">
-        <div>
+<div id="content" class="p-4">
+    <div class="container-fluid font-weight-bold">
+        <div class="px-2">
             <label for="secao">Seção:</label>
-            <select id="secao" class="custom-select" v-model="filtros.secao">
-
-                <option value="fundicao">Fundição</option>
-                <option value="serra">Serra</option>
-                <option value="usinagem">Usinagem</option>
-                <option value="dobra">Dobra</option>
-                <option value="lixa">Lixa</option>
-                <option value="galvanica">Galvânica</option>
-                <option value="highcoat">High Coat</option>
-            </select>
-
+            @Html.DropDownList("secao", Model.Secoes, new { @class = "form-control" })
+        </div>
+        <div>
             <label for="dt_inicio">Data inicial:</label>
-            <input type="datetime-local" v-model="filtros.dataInicial" />
+            <input id="dt_inicio" type="date" v-model="filtros.dataInicial" />
 
             <label for="dt_fim">Data final:</label>
-            <input type="datetime-local" v-model="filtros.dataFinal" />
-
-            <button type="button" class="btn btn-success" v-on:click="buscar()"> Buscar </button>
+            <input id="dt_fim" type="date" v-model="filtros.dataFinal" />
         </div>
+        <button type="button" class="btn btn-success" v-on:click="buscar()"> Buscar </button>
     </div>
 
     <div class="container-fluid">
-        <div class="row mt-4">
-            <div class="col col-12">
-
-                <h2>Ordens em aberto: <span>{{dados.range.ordensAbertas}}</span></h2>
-                <h2>Ordens concluídas: <span>{{dados.range.ordensConcluidas}}</span></h2>
-                <h2>Qtd Refugo: <span>{{dados.range.qtdRefugo}}</span></h2>
-
-                <hr />
-
-                <div class="container col col-12">
-                    <h2>Dia anterior</h2>
-                </div>
-                <h2>Semi-acabados boas: <span>{{dados.diaAnterior.semiAcabadosBoas}}</span></h2>
-                <h2>Semi-acabados refugo: <span>{{dados.diaAnterior.semiAcabadosRefugo}}</span></h2>
+        @*<div class="row mt-4">
+            <div class="col col-6">
+                <h2>Ordens em aberto: <strong>@Model.OrdensAberto</strong></h2>
+                <h2>Ordens concluídas: <strong>@Model.OrdensConcluidas</strong></h2>
+                <h2>Qtd Refugo: <strong>@Model.QtdRefugo</strong></h2>
+                <h2>Dia anterior</h2>
+                <h2>Semi-acabados boas: <strong>@Model.Anterior_SemiBoas</strong></h2>
+                <h2>Semi-acabados refugo: <strong>@Model.Anterior_Refugo</strong></h2>
             </div>
+            <div>
+                <canvas id="grafico1"></canvas>
+            </div>
+        </div>*@
+
+
+        <div class="d-flex flex-row">
+            <div class="w-50">
+                <h2>Ordens em aberto: <strong>@Model.OrdensAberto</strong></h2>
+                <h2>Ordens concluídas: <strong>@Model.OrdensConcluidas</strong></h2>
+                <h2>Qtd Refugo: <strong>@Model.QtdRefugo</strong></h2>
+                <h2>Dia anterior</h2>
+                <h2>Semi-acabados boas: <strong>@Model.Anterior_SemiBoas</strong></h2>
+                <h2>Semi-acabados refugo: <strong>@Model.Anterior_Refugo</strong></h2>
+            </div>
+            <div class="w-100">
+               <canvas id="grafico1" class="w-100"></canvas>
+           </div>
         </div>
     </div>
 
-    <div class="container">
+    @*<div class="container">
         <div class="row">
             <div class="col col-4">
-                <canvas id="grafico1"></canvas>
+                
             </div>
 
             <div class="col col-4">
@@ -63,7 +65,7 @@
                 <canvas id="grafico3"></canvas>
             </div>
         </div>
-    </div>
+    </div>*@
 
 </div>
 
@@ -108,17 +110,17 @@
 
     <script>
 
-        const canva1 = document.getElementById('grafico1');
+        const canva1 = $("#grafico1");
         new Chart(canva1, {
-            type: 'bar',
+            type: 'bar', // 'line'
             data: {
-                labels: ['Barra1', 'Barra2', 'Barra3'],
+                labels: ['01', '02', '03', '01', '02', '03', '01', '02', '03', '01', '02', '03', '01', '02', '03'],
                 datasets: [{
                     label: 'Quantidade de Nada',
                     data: [4, 5, 10],
-                    borderColor: 'green',
+                    borderColor: 'white',
                     borderWidth: 2,
-                    backgroundColor: 'green'
+                    backgroundColor: 'gray'
                 }]
             },
             options: {
@@ -132,7 +134,7 @@
                 },
                 title: {
                     display: true,
-                    text: 'Grafico 1',
+                    text: 'Produção x dia',
                     fontSize: 20
                 },
                 legend: {
@@ -143,7 +145,7 @@
         });
 
 
-        const canva2 = document.getElementById('grafico2');
+        const canva2 = document.getElementById('grafico1');
         new Chart(canva2, {
             type: 'horizontalBar',
             data: {

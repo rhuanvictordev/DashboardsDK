@@ -314,6 +314,7 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="bootstrap_examples\" />
+    <Folder Include="DTOs\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

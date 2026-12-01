@@ -8,12 +8,12 @@ namespace DashboardsDK.Models
 {
     public class DashboardModel
     {
-        public string Secao { get; set; }
-        public DateTime DataInicial { get; set; }
-        public DateTime DataFinal { get; set; }
-        
+        public List<SelectListItem> Secoes { get; set; }
         public int OrdensAberto { get; set; }
         public int OrdensConcluidas { get; set; }
         public int QtdRefugo { get; set; }
+
+        public int Anterior_SemiBoas { get; set; }
+        public int Anterior_Refugo { get; set; }
     }
 }
