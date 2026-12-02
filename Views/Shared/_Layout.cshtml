@@ -43,9 +43,15 @@
         </div>
 
     </nav>
-    <div class="body-content my-1">
+    <div class="mt-4">
         @RenderBody()
     </div>
+
+    <script>
+        setTimeout(() => {
+            window.location.reload();
+        }, 200000)
+    </script>
 
     @Scripts.Render("~/jquery")
     @Scripts.Render("~/bootstrap")

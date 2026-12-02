@@ -23,6 +23,7 @@ namespace DashboardsDK.Controllers
                 new SelectListItem(){ Text = "Montagem", Value = "60" },
 
             };
+            model.OrdensAberto = 124;
             return View(model);
         }
 
