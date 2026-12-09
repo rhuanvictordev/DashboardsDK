@@ -1,59 +1,190 @@
 ﻿
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Ata de presença";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div id="content" class="container-fluid">
-    <div class="row">
-        <div class="col col-12">
-            <h4>Ata de presença</h4>
+<div id="content" class="container-fluid py-4" style="background:#f5f7fb; min-height:100vh;">
+
+    <!-- Cabeçalho -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div>
+            <h3 class="font-weight-bold mb-1" style="color:#243247;">
+                <i class="fa fa-calendar-check-o mr-2" style="color:#4f75e8;"></i>
+                Ata de presença
+            </h3>
+            <p class="text-muted mb-0">Acompanhe e gerencie a frequência dos participantes.</p>
         </div>
-        <div class="col col-12">
-            <div class="my-0">
-                <div class="form-group d-flex flex-row" style="gap:10px; align-items:center; text-align:center">
-                    <h6>Ano:</h6>
-                    <select>
-                        <option>2024</option>
-                        <option>2025</option>
+
+        <button class="btn btn-primary px-4 shadow-sm mt-2">
+            <i class="fa fa-download mr-2"></i> Exportar ata
+        </button>
+    </div>
+
+    <!-- Filtros -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row align-items-end">
+
+                <div class="col-md-3 mb-2">
+                    <label class="text-muted small font-weight-bold">ANO</label>
+                    <select class="form-control">
                         <option>2026</option>
+                        <option>2025</option>
+                        <option>2024</option>
                     </select>
-                    <h6>Data:</h6>
-                    <select class="border dropdown-toggle">
-                        <option value="janeiro" class="dropdown-item">Janeiro</option>
-                        <option value="fevereiro">Fevereiro</option>
-                        <option value="marco">Março</option>
-                        <option value="abril">Abril</option>
+                </div>
+
+                <div class="col-md-4 mb-2">
+                    <label class="text-muted small font-weight-bold">MÊS DE REFERÊNCIA</label>
+                    <select class="form-control">
+                        <option>Dezembro</option>
+                        <option>Novembro</option>
+                        <option>Outubro</option>
+                        <option>Setembro</option>
                     </select>
-                    <button class="btn btn-secondary btn-sm">Atualizar</button>
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    <button class="btn btn-primary btn-block">
+                        <i class="fa fa-search mr-2"></i> Atualizar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Indicadores -->
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="rounded p-3 mr-3" style="background:#e5edff;">
+                        <i class="fa fa-users fa-2x" style="color:#4774e8;"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted">Participantes</small>
+                        <h3 class="font-weight-bold mb-0">05</h3>
+                    </div>
                 </div>
             </div>
-            <div class="mt-4" style="overflow:scroll">
-                <table class="table table-bordered table-sm text-center"> @*table-hover*@
-                    <thead>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="rounded p-3 mr-3" style="background:#e2f8ed;">
+                        <i class="fa fa-check-circle fa-2x" style="color:#20a66a;"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted">Presenças registradas</small>
+                        <h3 class="font-weight-bold mb-0">124</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="rounded p-3 mr-3" style="background:#ffebeb;">
+                        <i class="fa fa-times-circle fa-2x" style="color:#e05252;"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted">Faltas registradas</small>
+                        <h3 class="font-weight-bold mb-0">16</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Tabela -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+                <h5 class="font-weight-bold mb-1">Controle de frequência</h5>
+                <small class="text-muted">Dezembro de 2026</small>
+            </div>
+
+            <div class="d-flex align-items-center mt-2">
+                <span class="mr-3 small">
+                    <span class="badge badge-success mr-1">P</span> Presente
+                </span>
+                <span class="small">
+                    <span class="badge badge-danger mr-1">F</span> Falta
+                </span>
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <div style="overflow:auto; max-height:600px;">
+
+                <table class="table table-bordered table-sm text-center mb-0"
+                       style="min-width:1100px;">
+
+                    <thead style="background:#f7f9fc;">
                         <tr>
-                            <td class="font-weight-bold">Participantes</td>
-                            <td v-for="(dia, index) in calendar">
+                            <th class="text-left px-3 py-3"
+                                style="position:sticky;left:0;background:#f7f9fc;z-index:3;min-width:200px;">
+                                Participantes
+                            </th>
+
+                            <th v-for="(dia,index) in calendar"
+                                class="py-3"
+                                style="min-width:38px;color:#53627a;">
                                 {{ index + 1 }}
-                            </td>
+                            </th>
+
+                            <th class="py-3" style="min-width:70px;">Total</th>
                         </tr>
                     </thead>
+
                     <tbody>
                         <tr v-for="pessoa in participantes">
-                            <td class="text-left">{{ pessoa.nome }}</td>
-                            <td v-for="(calendario, index) in calendar">
-                                <button v-on:click="mudarPresenca(index, pessoa.id)" :class="calendario[pessoa.id] ? 'btn btn-sm rounded-circle btn-success' : 'btn btn-sm rounded-circle btn-danger'">
+
+                            <td class="text-left px-3 font-weight-bold"
+                                style="position:sticky;left:0;background:white;z-index:2;color:#344258;">
+                                <i class="fa fa-user-circle mr-2 text-muted"></i>
+                                {{ pessoa.nome }}
+                            </td>
+
+                            <td v-for="(calendario,index) in calendar" class="align-middle">
+
+                                <button v-on:click="mudarPresenca(index,pessoa.id)"
+                                        :class="calendario[pessoa.id] ?
+                                        'btn btn-success' : 'btn btn-danger'"
+                                        class="rounded-circle p-0 font-weight-bold"
+                                        style="width:27px;height:27px;font-size:11px;border:0;">
                                     {{ calendario[pessoa.id] ? 'P' : 'F' }}
                                 </button>
 
                             </td>
+
+                            <td class="font-weight-bold text-success align-middle">
+                                28
+                            </td>
+
                         </tr>
                     </tbody>
+
                 </table>
             </div>
         </div>
+
+        <div class="card-footer bg-white border-0 text-muted small">
+            <i class="fa fa-info-circle mr-1"></i>
+            Clique em P ou F para alterar o registro de frequência.
+        </div>
+
     </div>
+
 </div>
+
 
 
 
