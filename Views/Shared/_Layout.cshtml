@@ -1,66 +1,255 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>@ViewBag.Title - Dashboards DK</title>
+
     @Styles.Render("~/bundle_css")
-    @*@Scripts.Render("~/bundles/modernizr")*@
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #f5f6fa;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 240px;
+            height: 100vh;
+            background-color: #212529;
+            color: white;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+            .sidebar.closed {
+                transform: translateX(-100%);
+            }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #343a40;
+        }
+
+            .sidebar-header a {
+                color: white;
+                text-decoration: none;
+                font-size: 20px;
+                font-weight: bold;
+            }
+
+            .sidebar-header i {
+                margin-right: 8px;
+                color: #17a2b8;
+            }
+
+        /* MENU */
+        .sidebar-menu {
+            list-style: none;
+            padding: 15px 0;
+            margin: 0;
+        }
+
+            .sidebar-menu li a {
+                display: flex;
+                align-items: center;
+                padding: 13px 20px;
+                color: #adb5bd;
+                text-decoration: none;
+                transition: all 0.2s;
+            }
+
+                .sidebar-menu li a:hover {
+                    background-color: #343a40;
+                    color: white;
+                }
+
+                .sidebar-menu li a i {
+                    width: 25px;
+                    margin-right: 10px;
+                    text-align: center;
+                }
+
+                .sidebar-menu li a.active {
+                    background-color: #343a40;
+                    color: white;
+                    border-left: 4px solid #17a2b8;
+                }
+
+        /* CONTEÚDO */
+        .main-content {
+            margin-left: 240px;
+            padding: 25px;
+            transition: margin-left 0.3s ease;
+        }
+
+            .main-content.full-width {
+                margin-left: 0;
+            }
+
+        /* BOTÃO */
+        .sidebar-button {
+            position: fixed;
+            top: 20px;
+            left: 255px;
+            z-index: 999;
+            transition: left 0.3s ease;
+        }
+
+            .sidebar-button.closed {
+                left: 15px;
+            }
+
+        /* RESPONSIVIDADE */
+        @@media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+                .sidebar.show {
+                    transform: translateX(0);
+                }
+
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            .sidebar-button {
+                left: 15px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
-        <div>
-            <i class="fa fa-area-chart" style="color: white;"></i>
-            @Html.ActionLink("Dashboards DK", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <i class="fa fa-area-chart"></i>
+
+            @Html.ActionLink("Dashboards DK", "Index", "Home",
+                     new { area = "" }, new { })
         </div>
 
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+        <ul class="sidebar-menu">
 
-        <div class="collapse navbar-collapse" id="navbarMenu">
-            <ul class="navbar-nav mr-auto">
-                <li class="nav-item">
-                    @Html.ActionLink("Início", "Index", "Home", null, new { @class = "nav-link" })
-                </li>
+            <li>
+                @Html.ActionLink("Resumo Setores", "Index", "Home", null,
+                         new { @class = "nav-link" })
+            </li>
 
-                <li class="nav-item">
-                    @Html.ActionLink("Presença", "Index", "Presenca", null, new { @class = "nav-link" })
-                </li>
+            <li>
+                @Html.ActionLink("Presença no DK", "Index", "Presenca", null,
+                         new { @class = "nav-link" })
+            </li>
 
-                <li class="nav-item">
-                    @Html.ActionLink("Dashboards", "Index", "Dashboard", null, new { @class = "nav-link" })
-                </li>
+            <li>
+                @Html.ActionLink("Dashboards", "Index", "Dashboard", null,
+                         new { @class = "nav-link" })
+            </li>
 
-                <li class="nav-item">
-                    @Html.ActionLink("Charts", "Graficos", "Dashboard", null, new { @class = "nav-link" })
-                </li>
+            <li>
+                @Html.ActionLink("Charts", "Graficos", "Dashboard", null,
+                         new { @class = "nav-link" })
+            </li>
 
-                <li class="nav-item">
-                    <a href="@Url.Action("Login","Login")" class="nav-link">Sair</a>
+        </ul>
+
+        <div style="margin-top: auto; padding-bottom: 15px;">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="@Url.Action("Login", "Login")">
+                        <i class="fa fa-sign-out"></i>
+                        Sair
+                    </a>
                 </li>
             </ul>
         </div>
 
-    </nav>
-    <div class="mt-4">
-        @RenderBody()
-    </div>
+    </aside>
 
-    <script>
-        setTimeout(() => {
-            window.location.reload();
-        }, 200000)
-    </script>
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content" id="mainContent">
 
+        <button type="button"
+                class="btn btn-dark sidebar-button"
+                id="sidebarButton"
+                onclick="toggleSideBar()">
+
+            <i class="fa fa-bars"></i>
+
+        </button>
+
+        <div id="conteudoTela">
+            @RenderBody()
+        </div>
+
+    </main>
+
+    <!-- SCRIPTS -->
     @Scripts.Render("~/jquery")
     @Scripts.Render("~/bootstrap")
     @Scripts.Render("~/toastr")
     @Scripts.Render("~/chart_js")
     @Scripts.Render("~/vue_js")
+
     @RenderSection("scripts", required: false)
+
     <script>
 
+        var sideBarShow = window.innerWidth > 768;
+
+        function closeSideBar() {
+            if (sideBarShow) {
+                toggleSideBar();
+            }
+        }
+
+        function toggleSideBar() {
+
+            if (window.innerWidth <= 768) {
+
+                $("#sidebar").toggleClass("show");
+
+                sideBarShow = $("#sidebar").hasClass("show");
+
+            } else {
+
+                $("#sidebar").toggleClass("closed");
+                $("#mainContent").toggleClass("full-width");
+                $("#sidebarButton").toggleClass("closed");
+
+                sideBarShow = !$("#sidebar").hasClass("closed");
+
+            }
+        }
+
+        // Fechar sidebar ao clicar fora dela
+        $("#conteudoTela").on("click", function (event) {
+            if (sideBarShow && !$(event.target).closest("#sidebarButton").length) {
+                closeSideBar();
+            }
+        });
+
+        $("#mainContent").on("click", function (event) {
+            if (sideBarShow && !$(event.target).closest("#sidebarButton").length) {
+                closeSideBar();
+            }
+        });
+
+
+        // TOASTR
         toastr.options = {
             closeButton: false,
             progressBar: false,
@@ -68,6 +257,12 @@
             timeOut: 1000
         };
 
+        // ATUALIZAÇÃO AUTOMÁTICA
+        setTimeout(() => {
+            window.location.reload();
+        }, 200000);
+
     </script>
+
 </body>
 </html>

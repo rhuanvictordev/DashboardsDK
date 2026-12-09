@@ -2,12 +2,56 @@
     ViewBag.Title = "Home Page";
 }
 
+<div>
+
+</div>
+
 <div class="content">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col col-12 bg-danger dark">
-                a
+    <div class="row pt-2 pl-4" >
+        <div>
+            Data análise: <input type="date" /> até <input class="my-3" type="date" />
+            <button class="btn btn-primary btn-sm">Atualizar</button>
+        </div>
+        <div class="d-flex flex-wrap" style="gap:20px">
+
+            @for (int i = 0; i < 10; i++)
+            {
+                <div class="card bg-light border" style="width:380px; border-radius:12px">
+                    <div class="card-body">
+                        <div class="d-flex flex-row justify-content-between w-100">
+                            <h2 class="font-weight-bold">Fundição</h2>
+                            <a style="cursor:pointer">
+                                <i class="fa fa-plus"></i>
+                                <strong>Obs</strong>
+                            </a>
+                        </div>
+                        <h5>Total de ordens: <strong>1250</strong></h5>
+                        <h5>Concluídas: <strong>19</strong></h5>
+                        <h5>Não finalizadas: <strong>6</strong></h5>
+                        @if (true)
+                        {
+                            <hr />
+                            <h6>Nota: </h6>
+                            <div class="text-left mt-2">
+                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            <div class="card bg-light border" style="width:380px; border-radius:12px">
+                <div class="card-body">
+                    <h2 class="font-weight-bold">Fundição</h2>
+                    <h5>Total de ordens: <strong>1250</strong></h5>
+                    <h5>Concluídas: <strong>19</strong></h5>
+                    <h5>Não finalizadas: <strong>6</strong></h5>
+                    <div class="text-success">
+                        <i class="fa fa-arrow-up"></i>  12% este mês
+                    </div>
+                </div>
             </div>
+
         </div>
     </div>
 </div>
