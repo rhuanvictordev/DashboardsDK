@@ -325,10 +325,5 @@ namespace DashboardsDK.Models
                 this.ExchangeValues = values;
             return values != null;
         }
-
-        
-
-
-
     }
 }

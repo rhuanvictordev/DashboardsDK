@@ -7,9 +7,8 @@ using System.Web.Mvc;
 
 namespace DashboardsDK.Controllers
 {
-    //[Authorize]
     public class BaseController : Controller
     {
-        
+        public static Database Database = new Database();
     }
 }

@@ -138,25 +138,21 @@
         <div class="sidebar-header">
             <i class="fa fa-area-chart"></i>
 
-            @Html.ActionLink("Dashboards DK", "Index", "Home",
-                     new { area = "" }, new { })
+            @Html.ActionLink("Dashboards DK", "Index", "Home", new { area = "" }, new { })
         </div>
 
         <ul class="sidebar-menu">
 
             <li>
-                @Html.ActionLink("Resumo Setores", "Index", "Home", null,
-                         new { @class = "nav-link" })
+                @Html.ActionLink("Resumo Setores", "Index", "Home", null, new { @class = "nav-link" })
             </li>
 
             <li>
-                @Html.ActionLink("Presença no DK", "Index", "Presenca", null,
-                         new { @class = "nav-link" })
+                @Html.ActionLink("Presença no DK", "Index", "Presenca", null, new { @class = "nav-link" })
             </li>
 
             <li>
-                @Html.ActionLink("Dashboards", "Index", "Dashboard", null,
-                         new { @class = "nav-link" })
+                @Html.ActionLink("Dashboards", "Index", "Dashboard", null, new { @class = "nav-link" })
             </li>
 
             @*<li>
@@ -169,10 +165,23 @@
         <div style="margin-top: auto; padding-bottom: 15px;">
             <ul class="sidebar-menu">
                 <li>
-                    <a href="@Url.Action("Login", "Login")">
-                        <i class="fa fa-sign-out"></i>
-                        Sair
-                    </a>
+                    @if (User.Identity?.IsAuthenticated ?? false)
+                    {
+                        using (Html.BeginForm("Logout", "Auth", FormMethod.Post))
+                        {
+                            //@Html.AntiForgeryToken()
+
+                            <div class="container row">
+                                <div class="col-12">
+                                    <strong class="badge">@User.Identity.Name</strong>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-sm"> <i class="fa fa-sign-out"></i> Sair </button>
+                                </div>
+                            </div>
+                            
+                        }
+                    }
                 </li>
             </ul>
         </div>

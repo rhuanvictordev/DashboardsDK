@@ -17,14 +17,20 @@ namespace DashboardsDK
     {
         protected void Application_Start()
         {
-            ContainerBuilder builder = new ContainerBuilder(); // ContainerBuilder From AutoFac library for dependency injection system  (é como dizer: quando alguém solicitar um ExemploService, entregue um ExemploService...)
+            var builder = new ContainerBuilder();
+
+            // Controllers
             builder.RegisterControllers(typeof(MvcApplication).Assembly);
 
-            //builder.RegisterType<OrdemProducaoService>().As(OrdemProducaoService);
-            builder.RegisterType<Database>().As<Database>();
-            
+            // Database
+            builder.RegisterType<Database>().AsSelf().InstancePerRequest();
+
             var container = builder.Build();
-            DependencyResolver.SetResolver(new AutofacDependencyResolver(container));
+
+            DependencyResolver.SetResolver(
+                new AutofacDependencyResolver(container)
+            );
+
             AreaRegistration.RegisterAllAreas();
             GlobalConfiguration.Configure(WebApiConfig.Register);
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
