@@ -6,7 +6,7 @@ using System.Web;
 
 namespace DashboardsDK.Models
 {
-    public class OrdemProducaoModel : DataAccess, IDataExchange
+    public class OrdemProducao : DataAccess, IDataExchange
     {
         private const int FIELD_NR_ORDEM = 0;
         private const int FIELD_LN_PROD = 1;
@@ -283,7 +283,7 @@ namespace DashboardsDK.Models
             }
         }
 
-        public DataRecord CreateDataRecord() 
+        public static DataRecord CreateDataRecord() 
         {
             return new DataRecord("PRD_ORDEM_PRODUCAO", new DataField[]
             {
@@ -324,6 +324,20 @@ namespace DashboardsDK.Models
             if (values != null)
                 this.ExchangeValues = values;
             return values != null;
+        }
+
+        public static List<OrdemProducao> QueryAll(Database db, DateTime dtInicio, DateTime dtFim)
+        {
+            DataRecord record = CreateDataRecord();
+            record.Fields[FIELD_DATA_CRIACAO].Filter = new DataFilterBetween(dtInicio, dtFim);
+            return db.Query<OrdemProducao>(record);
+        }
+
+        public static List<OrdemProducao> QueryBySection(Database db, DateTime dtInicio, DateTime dtFim, string sectionPrefix)
+        {
+            DataRecord record = CreateDataRecord();
+            record.Fields[FIELD_DATA_CRIACAO].Filter = new DataFilterBetween(dtInicio, dtFim);
+            return db.Query<OrdemProducao>(record).Where(x => x.produto.Substring(0,2).Equals(sectionPrefix)).ToList();
         }
     }
 }

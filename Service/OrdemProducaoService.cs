@@ -16,10 +16,10 @@ namespace DashboardsDK.Service
             this._database = new Database();
         }
 
-        public List<OrdemProducaoModel> Listar()
+        public List<OrdemProducao> Listar()
         {
-            OrdemProducaoModel o = new OrdemProducaoModel();
-            var lista = _database.Query<OrdemProducaoModel>(o.CreateDataRecord());
+            DataRecord record = OrdemProducao.CreateDataRecord();
+            var lista = _database.Query<OrdemProducao>(record);
             return lista;
         }
     }
