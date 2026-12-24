@@ -132,6 +132,12 @@
 
 <body>
 
+    @Scripts.Render("~/jquery")
+    @Scripts.Render("~/bootstrap")
+    @Scripts.Render("~/toastr")
+    @Scripts.Render("~/chart_js")
+    @Scripts.Render("~/vue_js")
+
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
 
@@ -160,9 +166,9 @@
             </li>
 
             @*<li>
-            @Html.ActionLink("Charts", "Graficos", "Dashboard", null,
-                     new { @class = "nav-link" })
-        </li>*@
+                    @Html.ActionLink("Charts", "Graficos", "Dashboard", null,
+                             new { @class = "nav-link" })
+                </li>*@
 
         </ul>
 
@@ -183,7 +189,7 @@
                                     <button type="submit" class="btn btn-sm"> <i class="fa fa-sign-out"></i> Sair </button>
                                 </div>
                             </div>
-                            
+
                         }
                     }
                 </li>
@@ -204,18 +210,13 @@
 
         </button>
 
-        <div id="conteudoTela"@* class="bg-danger" style="min-height:90vh; min-width:100%"*@>
+        <div id="conteudoTela" @* class="bg-danger" style="min-height:90vh; min-width:100%"*@>
             @RenderBody()
         </div>
 
     </main>
 
     <!-- SCRIPTS -->
-    @Scripts.Render("~/jquery")
-    @Scripts.Render("~/bootstrap")
-    @Scripts.Render("~/toastr")
-    @Scripts.Render("~/chart_js")
-    @Scripts.Render("~/vue_js")
 
     @RenderSection("scripts", required: false)
 

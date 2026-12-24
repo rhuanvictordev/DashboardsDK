@@ -22,24 +22,25 @@ namespace DashboardsDK.Controllers
             return View(model);
         }
 
+
         [HttpPost]
-        public JsonResult RefreshData(HomeModel request)
+        public JsonResult RefreshData(HomeModel model)
         {
             try
             {
-                DateTime dtInicio = DateTime.Parse(request.Header.DtInicio);
-                DateTime dtFim = DateTime.Parse(request.Header.DtFim);
-                var lista = OrdemProducao.QueryBySection(Database, dtInicio, dtFim, request.Header.Secao);
-                request.Body = new HomeModelBody();
-                request.Body.Ordens = lista;
-                return Json(new ApiResponse { Success = true, Result = request });
+                DateTime dtInicio = DateTime.Parse(model.Header.DtInicio);
+                DateTime dtFim = DateTime.Parse(model.Header.DtFim);
+                var lista = OrdemProducao.QueryBySection(Database, dtInicio, dtFim, model.Header.Secao);
+
+                model.Body = new HomeModelBody() { Ordens = lista };
+                return Json(new ApiResponse { Success = true, Result = model });
             }
             catch (Exception ex)
             {
                 // Registrar ex no log.
-                Response.StatusCode = 500;
                 return Json(new ApiResponse { Success = false, ErrorMessage = "Erro ao consultar os dados." });
             }
         }
+
     }
 }

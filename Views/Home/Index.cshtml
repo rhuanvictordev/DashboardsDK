@@ -2,9 +2,10 @@
 
 @{
     ViewBag.Title = "Início";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="content">
+@*<div class="content">
         <div class="row pt-2 pl-4">
             <div>
                 Data análise: <input type="date" /> até <input class="my-3" type="date" />
@@ -56,68 +57,168 @@
 
             </div>
         </div>
-    </div>
+    </div>*@
+
+@*
+    <div class="content p-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="form-row align-items-end">
+                    <div class="form-group col-md-2">
+                        @Html.LabelFor(m => m.Header.Secao, "Setor")
+                        @Html.DropDownListFor(m => m.Header.Secao, Model.Header.Secoes, new { @class = "form-control" })
+                    </div>
+                    <div class="form-group col-md-2">
+                        @Html.LabelFor(m => m.Header.DtInicio, "Data inicial")
+                        @Html.TextBoxFor(m => m.Header.DtInicio, new { @class = "form-control", type = "date" })
+                    </div>
+                    <div class="form-group col-md-2">
+                        @Html.LabelFor(m => m.Header.DtFim, "Data final")
+
+                        @Html.TextBoxFor(m => m.Header.DtFim, new { @class = "form-control", type = "date" })
+                    </div>
+                    <div class="form-group col-md-2">
+                        <button type="button" class="btn btn-primary btn-block" onclick="atualizarDados()"> <i class="fa fa-refresh"></i> Atualizar </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div>
+            @if (Model.Body.Ordens != null && Model.Body.Ordens.Count > 0)
+            {
+                <ol>
+                    @foreach (var item in Model.Body.Ordens)
+                    {
+                        <li>@item.NrOrdem</li>
+                    }
+                </ol>
+            }
+        </div>
+    </div>*@
 
 
-@*<div class="content p-4">
+@*
+    <script>
+
+        function atualizarDados() {
+
+            const dados = {
+                "Header.DtInicio": $("#Header_DtInicio").val(),
+                "Header.DtFim": $("#Header_DtFim").val(),
+                "Header.Secao" : $("#Header_Secao").val()
+            };
+
+            $.ajax({
+                url: "@Url.Action("RefreshData", "Home")",
+                type: "POST",
+                data: dados,
+                success: function (data) {
+                    toastr.success("Dados atualizados!");
+                    console.log(data);
+                },
+                error: function (xhr) {
+                    toastr.error("Ocorreu um erro ao consultar os dados");
+                }
+            });
+        }
+    </script>*@
+
+
+
+
+<div id="app" class="content p-4">
     <div class="card shadow-sm">
         <div class="card-body">
             <div class="form-row align-items-end">
                 <div class="form-group col-md-2">
-                    @Html.LabelFor(m => m.Header.Secao, "Setor")
-                    @Html.DropDownListFor(m => m.Header.Secao, Model.Header.Secoes, new { @class = "form-control" })
+                    <label for="secao">Setor</label>
+                    <select id="secao" class="form-control" v-model="header.secao">
+                        <option value="00">Todos</option>
+                        @foreach (var secao in Model.Header.Secoes)
+                        {
+                            <option value="@secao.Value">@secao.Text</option>
+                        }
+                    </select>
                 </div>
-                <div class="form-group col-md-2">
-                    @Html.LabelFor(m => m.Header.DtInicio, "Data inicial")
-                    @Html.TextBoxFor(m => m.Header.DtInicio, new { @class = "form-control", type = "date" })
-                </div>
-                <div class="form-group col-md-2">
-                    @Html.LabelFor(m => m.Header.DtFim, "Data final")
 
-                    @Html.TextBoxFor(m => m.Header.DtFim, new { @class = "form-control", type = "date" })
+                <div class="form-group col-md-2">
+                    <label for="dtInicio">Data inicial</label>
+                    <input type="date" id="dtInicio" class="form-control" v-model="header.dtInicio" />
+                </div>
+
+                <div class="form-group col-md-2">
+                    <label for="dtFim">Data final</label>
+                    <input type="date" id="dtFim" class="form-control" v-model="header.dtFim" />
                 </div>
                 <div class="form-group col-md-2">
-                    <button type="button" class="btn btn-primary btn-block" onclick="atualizarDados()"> <i class="fa fa-refresh"></i> Atualizar </button>
+                    <button type="button" class="btn btn-primary btn-block" v-on:click="atualizarDados()"> <i class="fa fa-refresh"></i> Atualizar </button>
                 </div>
             </div>
         </div>
     </div>
-    <div>
-        @if (Model.Body.Ordens != null && Model.Body.Ordens.Count > 0)
-        {
-            <ol>
-                @foreach (var item in Model.Body.Ordens)
-                {
-                    <li>@item.NrOrdem</li>
-                }
-            </ol>
-        }
+    <div class="bg-danger h-100">
+        <div>
+            <h2>Quantidade de ordens : {{body.qtd}}</h2>
+        </div>
+        <ul>
+            <li v-for="(ordem, index) in body.ordens" :key="index">
+                {{ ordem[index].NrOrdem }}
+            </li>
+        </ul>
     </div>
-</div>*@
-
+</div>
 
 
 <script>
 
-    function atualizarDados() {
+    var app = new Vue({
+    el: "#app",
 
-        const dados = {
-            "Header.DtInicio": $("#Header_DtInicio").val(),
-            "Header.DtFim": $("#Header_DtFim").val(),
-            "Header.Secao" : $("#Header_Secao").val()
-        };
+    data: {
+        header: {
+            secao: "00",
+            dtInicio: "@Model.Header.DtInicio",
+            dtFim: "@Model.Header.DtFim"
+        },
+        body: {
+            ordens: [],
+            qtd : 0
+        },
 
-        $.ajax({
-            url: "@Url.Action("RefreshData", "Home")",
-            type: "POST",
-            data: dados,
-            success: function (data) {
-                toastr.success("Dados atualizados!");
-                console.log(data);
-            },
-            error: function (xhr) {
-                toastr.error("Ocorreu um erro ao consultar os dados");
-            }
-        });
+    },
+
+    methods: {
+
+        atualizarDados: function () {
+            var self = this;
+
+            $.ajax({
+                url: "@Url.Action("RefreshData", "Home")",
+                type: "POST",
+
+                data: {
+                    "Header.DtInicio": self.filtros.dtInicio,
+                    "Header.DtFim": self.filtros.dtFim,
+                    "Header.Secao": self.filtros.secao
+                },
+
+                success: function (data) {
+                    if (data.Success) {
+                        self.body.ordens = data.Result.Body;
+                        toastr.success("Dados atualizados!");
+                    }
+                    else {
+                        toastr.error(data.ErrorMessage);
+                    }
+                },
+
+                error: function () {
+                    toastr.error("Ocorreu um erro ao consultar os dados.");
+                }
+            });
+        }
     }
+});
+
+
 </script>

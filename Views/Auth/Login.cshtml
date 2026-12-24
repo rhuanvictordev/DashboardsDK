@@ -1,59 +1,148 @@
-﻿
-@model DashboardsDK.Models.Auth.LoginModel
+﻿@*
+    @model DashboardsDK.Models.Auth.LoginModel
+    @{
+        ViewBag.Title = "Login";
+        Layout = "~/Views/Shared/_AuthLayout.cshtml";
+    }
+
+
+    <div class="container d-flex text-left justify-content-center">
+        <div class="text-center">
+            <h2>Acesso</h2>
+
+            @using (Html.BeginForm("Login", "Auth", FormMethod.Post))
+            {
+                //@Html.AntiForgeryToken()
+
+                <div class="form-group text-left">
+                    @Html.LabelFor(m => m.Username, "Usuário")
+
+                    @Html.TextBoxFor(m => m.Username, new
+                    {
+                        @class = "form-control",
+                        placeholder = "Digite seu usuário"
+                    })
+
+                    <small class="form-text text-muted">
+                        Por favor, utilize as credenciais do sistema de Metais
+                    </small>
+                </div>
+
+                <div class="form-group text-left">
+                    @Html.LabelFor(m => m.Password, "Senha")
+
+                    @Html.PasswordFor(m => m.Password, new
+                    {
+                        @class = "form-control",
+                        placeholder = "Digite sua senha"
+                    })
+                </div>
+
+                <div class="form-check my-2 text-left">
+                    @Html.CheckBoxFor(m => m.RememberMe, new
+                    {
+                        @class = "form-check-input"
+                    })
+
+                    @Html.LabelFor(m => m.RememberMe, "Manter conectado",
+                        new { @class = "form-check-label" })
+                </div>
+
+                <div class="d-flex flex-row justify-content-center my-4">
+                    <button type="submit" class="btn btn-primary">
+                        Entrar
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+
+*@
+
+
+
+
 @{
     ViewBag.Title = "Login";
     Layout = "~/Views/Shared/_AuthLayout.cshtml";
 }
 
+<div id="app">
+    <div class="container d-flex text-left justify-content-center">
+        <div class="text-center">
+            <h2>Acesso</h2>
 
-<div class="container d-flex text-left justify-content-center">
-    <div class="text-center">
-        <h2>Acesso</h2>
+            <form v-on:submit.prevent="login">
 
-        @using (Html.BeginForm("Login", "Auth", FormMethod.Post))
-        {
-            //@Html.AntiForgeryToken()
+                <div class="form-group text-left">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" class="form-control" placeholder="Digite seu usuário" v-model="username" required />
+                    <small class="form-text text-muted"> Por favor, utilize as credenciais do sistema de Metais </small>
+                </div>
 
-            <div class="form-group text-left">
-                @Html.LabelFor(m => m.Username, "Usuário")
+                <div class="form-group text-left">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" class="form-control" placeholder="Digite sua senha" v-model="password" required />
+                </div>
 
-                @Html.TextBoxFor(m => m.Username, new
-                {
-                    @class = "form-control",
-                    placeholder = "Digite seu usuário"
-                })
+                <div class="form-check my-2 text-left">
+                    <input type="checkbox" id="rememberMe" class="form-check-input" v-model="rememberMe" />
+                    <label for="rememberMe" class="form-check-label"> Manter conectado </label>
+                </div>
 
-                <small class="form-text text-muted">
-                    Por favor, utilize as credenciais do sistema de Metais
-                </small>
-            </div>
+                <div class="d-flex flex-row justify-content-center my-4">
+                    <button type="submit" class="btn btn-primary" :disabled="loading">
+                        <span v-if="loading"> Entrando... </span>
+                        <span v-else> Entrar </span>
+                    </button>
+                </div>
 
-            <div class="form-group text-left">
-                @Html.LabelFor(m => m.Password, "Senha")
-
-                @Html.PasswordFor(m => m.Password, new
-                {
-                    @class = "form-control",
-                    placeholder = "Digite sua senha"
-                })
-            </div>
-
-            <div class="form-check my-2 text-left">
-                @Html.CheckBoxFor(m => m.RememberMe, new
-                {
-                    @class = "form-check-input"
-                })
-
-                @Html.LabelFor(m => m.RememberMe, "Manter conectado",
-                    new { @class = "form-check-label" })
-            </div>
-
-            <div class="d-flex flex-row justify-content-center my-4">
-                <button type="submit" class="btn btn-primary">
-                    Entrar
-                </button>
-            </div>
-        }
+            </form>
+        </div>
     </div>
 </div>
 
+<script>
+
+    var app = new Vue({
+    el: "#app",
+
+    data: {
+        username: "",
+        password: "",
+        rememberMe: false,
+        loading: false
+    },
+
+    methods: {
+
+        login: function () {
+            var self = this; // self é a instancia Vue
+            self.loading = true;
+            const obj = { Username: self.username, Password: self.password, RememberMe: self.rememberMe };
+            $.ajax({
+                url: '@Url.Action("Login", "Auth")',
+                type: "POST",
+                data: obj,
+                success: function (data) {
+                    if (data.Success) {
+                        toastr.success("Bem-vindo novamente!");
+                        setTimeout(() => {
+                            window.location.href = data.Result;
+                        }, 1000);
+                    }
+                    else {
+                        toastr.warning(data.ErrorMessage);
+                    }
+                    self.loading = false;
+                },
+                error: function () {
+                    toastr.error("Ocorreu um erro ao tentar fazer login.");
+                    console.log(data);
+                }
+            });
+        }
+    }
+});
+
+</script>

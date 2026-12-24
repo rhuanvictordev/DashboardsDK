@@ -337,7 +337,12 @@ namespace DashboardsDK.Models
         {
             DataRecord record = CreateDataRecord();
             record.Fields[FIELD_DATA_CRIACAO].Filter = new DataFilterBetween(dtInicio, dtFim);
-            return db.Query<OrdemProducao>(record).Where(x => x.produto.Substring(0,2).Equals(sectionPrefix)).ToList();
+            var result = db.Query<OrdemProducao>(record);
+            
+            if (!sectionPrefix.Equals("00"))
+                result = result.Where(x => x.produto.Substring(0, 2).Equals(sectionPrefix)).ToList();
+
+            return result;
         }
     }
 }

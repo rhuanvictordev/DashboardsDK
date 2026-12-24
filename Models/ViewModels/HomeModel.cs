@@ -22,7 +22,6 @@ namespace DashboardsDK.Models.ViewModels
     {
         public List<SelectListItem> Secoes { get; set; } = new List<SelectListItem>()
         {
-            new SelectListItem { Text = "Todos", Value = "00" },
             new SelectListItem { Text = "Serra", Value = "71" },
             new SelectListItem { Text = "Usinagem", Value = "72" },
             new SelectListItem { Text = "Dobra", Value = "73" },
@@ -38,6 +37,7 @@ namespace DashboardsDK.Models.ViewModels
 
     public class HomeModelBody
     {
+        public int QtdOrdens { get { return Ordens.Count; } }
         public List<OrdemProducao> Ordens { get; set; }
     }
 }
